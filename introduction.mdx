@@ -1,0 +1,123 @@
+---
+title: Welcome to Daikoa
+description: Discover Daikoa, your comprehensive documentation management platform designed to streamline organizing and maintaining project documentation.
+---
+
+## Overview
+
+Daikoa empowers you to create, organize, and maintain project documentation effortlessly. You build structured knowledge bases for your teams, with features like version control, collaborative editing, and seamless publishing. Focus on content while Daikoa handles the organization.
+
+## Key Benefits
+
+Daikoa delivers value across teams and projects through intuitive tools that save time and reduce errors.
+
+<Columns cols={3}>
+  <Card title="Streamlined Organization" icon="folder-tree" href="#organization">
+    Categorize documents hierarchically and search instantly. You tag, link, and navigate docs without friction.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#collaboration">
+    Enable real-time edits, comments, and approvals. Your team stays aligned on the latest documentation.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#versions">
+    Track changes, revert updates, and maintain history. Never lose critical project knowledge.
+  </Card>
+</Columns>
+
+## Get Started in Minutes
+
+Follow these steps to launch your first documentation project.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at `https://dashboard.example.com/register` with your email.
+  </Step>
+  <Step title="New Project" icon="plus">
+    Click "New Project" and name it, like "MyApp Docs".
+  </Step>
+  <Step title="Add Content" icon="edit-3">
+    Create pages using Markdown or MDX. Upload assets directly.
+
+````mdx
+# My First Page
+
+Welcome to your Daikoa project.
+
+- Feature 1
+- Feature 2
+````
+
+  </Step>
+  <Step title="Publish" icon="globe">
+    Hit publish to generate a shareable URL like `https://docs.example.com/myapp`.
+  </Step>
+</Steps>
+
+## Embed Daikoa Docs Anywhere
+
+Integrate your documentation into apps or sites with simple embeds.
+
+<CodeGroup tabs="JavaScript,HTML">
+````javascript
+// Embed in React/Next.js
+import { DocsEmbed } from '@daikoa/embed';
+
+<DocsEmbed projectId="proj_123" themeColor="#3B82F6" />
+````
+````html
+<!-- Vanilla HTML iframe -->
+<iframe 
+  src="https://docs.example.com/myapp/embed" 
+  style="border: none; width: 100%; height: 600px;"
+  theme-color="#3B82F6">
+</iframe>
+````
+</CodeGroup>
+
+## Quick Navigation
+
+Jump to essential sections.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Set up your first project rapidly.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your docs with API keys.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration">
+    Customize your workspace.
+  </Card>
+  <Card title="Changelog" icon="git-commit" href="/changelog">
+    Track platform updates.
+  </Card>
+</Columns>
+
+## Brand Guidelines
+
+<Expandable title="Daikoa Branding Details" default-open="true">
+
+Follow these guidelines to maintain consistency.
+
+Use the primary brand color `#3B82F6` for accents and buttons.
+
+````css
+:root {
+  --brand-primary: #3B82F6;
+  --brand-text: #1F2937;
+}
+
+.button {
+  background-color: var(--brand-primary);
+  color: white;
+  border-radius: 6px;
+  padding: 12px 24px;
+}
+````
+
+Avoid altering the color; it represents Daikoa's blue identity. Pair with neutral grays for text.
+
+</Expandable>
+
+<Callout kind="tip">
+Ready to dive in? Head to the [Quickstart](/quickstart) guide next.
+</Callout>

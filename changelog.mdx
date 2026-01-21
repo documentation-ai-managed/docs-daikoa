@@ -1,0 +1,121 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Daikoa.
+---
+
+## Recent Releases
+
+Stay informed about Daikoa's evolution. You can follow these updates to integrate new features into your documentation workflows seamlessly.
+
+<Callout kind="info">
+  Subscribe to our RSS feed at `https://docs.example.com/changelog.xml` or join the Discord community for real-time notifications on major releases.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+## New Features
+
+- Added real-time collaboration editing for shared documents
+- Introduced advanced search with filters for tags and authors
+- Integrated webhook support for custom notifications
+
+## Improvements
+
+- Enhanced performance for large document repositories (`<50ms` load times)
+- Improved mobile responsiveness across all documentation pages
+
+## Bug Fixes
+
+- Fixed sync issues during concurrent edits
+- Resolved export errors for PDF and Markdown formats
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["bugfix", "security"]}>
+## New Features
+
+- Added version history with diff viewer
+- Introduced API rate limiting controls
+
+## Security Fixes
+
+- Patched potential XSS vulnerabilities in user-generated content
+- Strengthened authentication token validation
+
+## Bug Fixes
+
+- Corrected sidebar navigation glitches on touch devices
+- Fixed broken links in auto-generated sitemaps
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+## New Features
+
+- Core document organization with folders and tagging
+- Full-text search across all project spaces
+- Customizable themes and branding options
+
+## Breaking Changes
+
+- Updated API endpoints to use `/v1/` prefix (see migration guide below)
+- Removed legacy YAML frontmatter parser
+
+## Initial Setup
+
+- Quickstart wizard for new projects
+- Import from GitHub, Notion, and Confluence
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade Daikoa to the latest version.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+    Export your projects via the dashboard at `https://dashboard.example.com/export`.
+
+    <Callout kind="tip">
+      Use the CLI for bulk exports: `daikoa export --all`.
+    </Callout>
+  </Step>
+  <Step title="Update Package" icon="download">
+    <CodeGroup tabs="npm,yarn">
+````bash
+npm install daikoa@latest
+````
+````bash
+yarn add daikoa@latest
+````
+    </CodeGroup>
+  </Step>
+  <Step title="Run Migrations" icon="settings">
+    Execute the migration script:
+
+````bash
+daikoa migrate --version 1.2.0
+````
+  </Step>
+  <Step title="Restart Service" icon="refresh-cw">
+    Restart your Daikoa instance and verify at `https://docs.example.com`.
+  </Step>
+</Steps>
+
+## Upcoming Roadmap
+
+Explore what's next for Daikoa.
+
+<Columns cols={3}>
+  <Card title="AI-Powered Summaries" icon="zap" href="#">
+    Generate automatic summaries and Q&A for long documents.
+  </Card>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="#">
+    Track document views, edits, and user engagement metrics.
+  </Card>
+  <Card title="Multi-Language Support" icon="globe" href="#">
+    Full i18n with auto-translation features.
+  </Card>
+</Columns>
+
+## Contribute to Daikoa
+
+<Callout kind="success">
+  Found a bug or have a feature request? Open an issue on GitHub at `https://github.com/daikoa/docs`.
+</Callout>

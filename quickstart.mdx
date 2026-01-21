@@ -1,0 +1,131 @@
+---
+title: Getting Started with Daikoa
+description: Set up your Daikoa account and create your first documentation space in just a few minutes.
+---
+
+## Prerequisites
+
+Before you begin, ensure you have the following:
+
+<Callout kind="info">
+
+- A modern web browser like Chrome, Firefox, or Safari
+- An email address for account verification
+- Optional: Node.js `{>=18}` if using the Daikoa CLI for uploads
+
+</Callout>
+
+Daikoa works entirely in your browser, so no downloads are required for basic setup.
+
+## Create Your Daikoa Account
+
+Sign up and log in to access your documentation dashboard.
+
+<Steps>
+  <Step title="Visit Daikoa" icon="globe">
+    Navigate to [https://daikoa.com](https://daikoa.com) and click **Sign Up**.
+  </Step>
+  <Step title="Register" icon="user-plus">
+    Enter your email, create a password, and complete the verification.
+    
+    Verify your email within `{5}` minutes to activate your account.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Return to the login page and sign in with your credentials.
+    
+    You'll land on the main dashboard.
+  </Step>
+</Steps>
+
+## Create a New Documentation Space
+
+Organize your project docs by creating a dedicated space.
+
+<Steps>
+  <Step title="New Space" icon="plus">
+    From the dashboard, click **New Space** in the top-right corner.
+  </Step>
+  <Step title="Configure" icon="settings">
+    Enter a name like `My Project Docs`, add a description, and select visibility (Public, Private, or Team).
+  </Step>
+  <Step title="Launch" icon="rocket">
+    Click **Create Space**. Daikoa generates your space with a default homepage.
+  </Step>
+</Steps>
+
+## Upload Your Initial Documents
+
+Add your project files to the space using multiple methods.
+
+<Tabs>
+  <Tab title="Drag & Drop" icon="mouse-pointer">
+    Open your space, drag files directly into the editor area.
+    
+    Supported formats: Markdown, PDF, images (`<1MB` each).
+  </Tab>
+  <Tab title="CLI Upload" icon="terminal">
+    Install the CLI and upload via command line.
+    
+    <CodeGroup tabs="npm,yarn">
+    ````bash
+    npm install -g @daikoa/cli
+    ````
+    ````bash
+    yarn global add @daikoa/cli
+    ````
+    </CodeGroup>
+    
+    ````bash
+    daikoa login --email your@email.com
+    daikoa upload ./docs/ --space "My Project Docs"
+    ````
+  </Tab>
+  <Tab title="API" icon="code">
+    Use the REST API for programmatic uploads.
+    
+    <ParamField header="Authorization" param-type="string" required="true">
+      Bearer `{YOUR_API_KEY}`
+    </ParamField>
+    
+    <Request show-lines="false">
+    ````bash
+    curl -X POST https://api.daikoa.com/v1/spaces/my-space/documents \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -F "file=@./README.md"
+    ````
+    </Request>
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Start with `{3-5}` key documents like `README.md`, API specs, and screenshots for a complete overview.
+</Callout>
+
+## Basic Interface Tour
+
+Familiarize yourself with the core UI elements.
+
+<Columns cols={3}>
+  <Card title="Editor" icon="edit-3" href="#editor">
+    Write and preview Markdown in real-time.
+  </Card>
+  <Card title="Spaces" icon="folder" href="#spaces">
+    Switch between documentation spaces easily.
+  </Card>
+  <Card title="Publish" icon="globe" href="#publish">
+    Deploy changes with one click to a custom domain.
+  </Card>
+</Columns>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Customize Your Space" icon="palette" href="/configuration">
+    Learn advanced theming and layouts.
+  </Card>
+  <Card title="Collaborate" icon="users" href="/authentication">
+    Invite team members and manage permissions.
+  </Card>
+</Columns>
+
+You're now ready to build out your documentation. Explore the sidebar for more features!

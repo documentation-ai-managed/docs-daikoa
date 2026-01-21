@@ -1,0 +1,120 @@
+---
+title: Integrations and Extensions
+description: Connect Daikoa with third-party tools to enhance your documentation workflow.
+---
+
+## Overview
+
+Daikoa integrates seamlessly with popular tools to streamline your documentation processes. You can sync changes from GitHub, receive Slack notifications, set up webhooks for real-time updates, access the API for custom extensions, and import content from other platforms. These integrations help you maintain up-to-date docs without manual effort.
+
+<Callout kind="tip">
+  Start with GitHub integration for automatic doc updates on code pushes.
+</Callout>
+
+## Popular Integrations
+
+Explore ready-to-use integrations that extend Daikoa's capabilities.
+
+<Columns cols={3}>
+  <Card title="GitHub" icon="github" href="https://github.com/marketplace/daikoa">
+    Sync repositories to auto-generate API docs from code comments.
+  </Card>
+  <Card title="Slack" icon="message-circle" href="/quickstart#slack-setup">
+    Get instant notifications for doc publishes and reviews.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://zapier.com/apps/daikoa">
+    Connect to 5000+ apps for automated workflows.
+  </Card>
+</Columns>
+
+## Setting Up Webhooks
+
+Webhooks notify external services about events like doc updates or publishes. Follow these steps to configure one.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    In your Daikoa dashboard, navigate to Settings > Webhooks and click "New Webhook".
+  </Step>
+  <Step title="Configure Endpoint" icon="link">
+    Enter your endpoint URL, such as `https://your-webhook-url.com/daikoa`.
+  </Step>
+  <Step title="Select Events" icon="bell">
+    Choose events like `doc.published` or `doc.updated`.
+  </Step>
+  <Step title="Test and Save" icon="check-circle">
+    Send a test payload and save the webhook.
+  </Step>
+</Steps>
+
+<ParamField path="webhook_url" param-type="string" required="true">
+  The HTTPS endpoint that receives webhook payloads.
+</ParamField>
+
+<ParamField header="Daikoa-Signature" param-type="string" required="false">
+  HMAC SHA-256 signature for payload verification using your secret.
+</ParamField>
+
+## API Access for Custom Extensions
+
+Build custom tools using Daikoa's REST API. Authenticate with `YOUR_API_KEY`.
+
+<CodeGroup tabs="JavaScript,cURL">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/docs', {
+    headers: {
+      'Authorization': `Bearer ${YOUR_API_KEY}`,
+      'Content-Type': 'application/json'
+    }
+  });
+  const docs = await response.json();
+  console.log(docs);
+  ```
+  ```bash
+  curl -X GET 'https://api.example.com/v1/docs' \
+    -H 'Authorization: Bearer YOUR_API_KEY' \
+    -H 'Content-Type: application/json'
+  ```
+</CodeGroup>
+
+<Callout kind="info">
+  Generate your API key in the dashboard under API > Keys.
+</Callout>
+
+## Importing from Other Doc Tools
+
+Daikoa supports importing Markdown and structured content from various platforms.
+
+<Tabs>
+  <Tab title="Notion" icon="notion">
+    Export your Notion pages as Markdown, then upload via the Importer tool.
+    
+    ```bash
+    curl -X POST 'https://api.example.com/v1/import' \
+      -H 'Authorization: Bearer YOUR_API_KEY' \
+      -F 'file=@notion-export.md'
+    ```
+  </Tab>
+  <Tab title="ReadMe" icon="book-open">
+    Use our migration script to pull API docs directly.
+    
+    <Expandable title="Advanced Migration Options" default-open="false">
+      Customize fields during import for seamless transition.
+    </Expandable>
+  </Tab>
+  <Tab title="GitBook" icon="git-branch">
+    Clone your GitBook repo and push to Daikoa via GitHub integration.
+  </Tab>
+</Tabs>
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant D as Daikoa
+  participant T as Third Party
+  U->>D: Configure Integration
+  T->>D: Send Event/Webhook
+  D->>T: Confirm
+  Note over U,T: Real-time sync complete
+```
+
+These integrations make Daikoa your central hub for documentation management. For more, check the [API reference](/authentication).
